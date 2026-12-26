@@ -7,7 +7,7 @@ namespace RunicArcana
 {
     /// <summary>
     /// The Demon Sorcerer. Phase one trades fireballs and summons minions. At half health, or once enough minions
-    /// have fallen, he stops summoning and fills the arena with bullet patterns instead.
+    /// have fallen, he devours the rest and fills the arena with bullet patterns and blood beams instead.
     /// </summary>
     [RequireComponent(typeof(Animator), typeof(AudioSource))]
     public class BossEnemy : MonoBehaviour, IDamageable
@@ -31,6 +31,14 @@ namespace RunicArcana
         [SerializeField] private float patternCooldown = 1.8f;
         [SerializeField] private int ringBullets = 12;
         [SerializeField] private int spiralBullets = 28;
+
+        [Header("Second phase")]
+        [SerializeField] private BloodBeam beamPrefab;
+        [SerializeField] private Vector2 beamOrigin = new(0f, 0.4f);
+        [SerializeField] private int beamsPerAttack = 3;
+        [Tooltip("Hearts the player gets back between phases.")]
+        [SerializeField] private int heartsBetweenPhases = 1;
+        [SerializeField] private AudioClip enrageSound;
 
         [Header("Ending")]
         [SerializeField] private string endCreditSceneName = GameScenes.Credits;
@@ -113,14 +121,14 @@ namespace RunicArcana
                     yield return null;
             }
 
-            IsEnraged = true;
-            StateChanged?.Invoke();
+            yield return Enrage();
             for (int pattern = 0; ; pattern++)
             {
-                switch (pattern % 3)
+                switch (pattern % 4)
                 {
                     case 0: yield return Cast(null); yield return Rings(); break;
-                    case 1: yield return Cast(null); yield return Spiral(); break;
+                    case 1: yield return Cast(null); yield return Beams(); break;
+                    case 2: yield return Cast(null); yield return Spiral(); break;
                     default: yield return Cast(AimedVolley); yield return Cast(AimedVolley); break;
                 }
                 yield return new WaitForSeconds(patternCooldown);
@@ -128,6 +136,19 @@ namespace RunicArcana
         }
 
         private bool ShouldEnrage() => Health <= maxHealth / 2 || minionsDefeated >= minionsToDefeat;
+
+        /// <summary>The turn of the fight: the arena clears, and the player gets a breath before the hard part.</summary>
+        private IEnumerator Enrage()
+        {
+            IsEnraged = true;
+            StateChanged?.Invoke();
+            if (enrageSound != null) audioSource.PlayOneShot(enrageSound);
+
+            foreach (var minion in FindObjectsByType<EnemyBase>(FindObjectsSortMode.None)) minion.TakeDamage(int.MaxValue);
+            if (player.TryGetComponent<PlayerHealth>(out var health)) health.Heal(heartsBetweenPhases);
+            Toast.Show("He devours his own", "You catch your breath");
+            yield return new WaitForSeconds(patternCooldown);
+        }
 
         /// <summary>Plays the cast animation and performs the action when the arms come up.</summary>
         private IEnumerator Cast(Action action)
@@ -184,6 +205,15 @@ namespace RunicArcana
             }
         }
 
+        private IEnumerator Beams()
+        {
+            for (int i = 0; i < beamsPerAttack; i++)
+            {
+                var beam = Instantiate(beamPrefab, transform.position + (Vector3)beamOrigin, Quaternion.identity);
+                yield return beam.Fire(player);
+            }
+        }
+
         private void ShootPattern(float angle)
         {
             var direction = (Vector2)(Quaternion.Euler(0f, 0f, angle) * Vector2.right);
@@ -207,6 +237,7 @@ namespace RunicArcana
 
             // Winning should be final: clear whatever could still hit the player.
             foreach (var projectile in FindObjectsByType<EnemyProjectile>(FindObjectsSortMode.None)) Destroy(projectile.gameObject);
+            foreach (var beam in FindObjectsByType<BloodBeam>(FindObjectsSortMode.None)) Destroy(beam.gameObject);
             foreach (var minion in FindObjectsByType<EnemyBase>(FindObjectsSortMode.None)) minion.TakeDamage(int.MaxValue);
 
             float startVolume = backgroundMusic != null ? backgroundMusic.volume : 0f;

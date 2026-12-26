@@ -32,7 +32,7 @@ namespace RunicArcana
         [SerializeField] private float maxMana = 100f;
         [SerializeField] private float manaRegenRate = 10f;
         [SerializeField] private float fireballManaCost = 20f;
-        [SerializeField] private float lightningManaCost = 30f;
+        [SerializeField] private float lightningManaCost = 45f;
         [SerializeField] private float waterWaveManaCost = 15f;
         [SerializeField] private float healManaCost = 60f;
         [Tooltip("Permanent extra mana for each carved rune the player has deciphered.")]
@@ -174,7 +174,11 @@ namespace RunicArcana
         private void CastLightning()
         {
             Play(lightningCastSound);
-            Instantiate(lightningBoltPrefab, cursorRotationAim.PointerPosition, Quaternion.identity);
+            Vector2 from = transform.position;
+            var target = cursorRotationAim.PointerPosition;
+            // Lightning can't reach behind walls. It strikes whatever is in the way, just deep enough to break rocks.
+            if (Cover.TryFindBetween(from, target, out var cover)) target = cover.point + (target - from).normalized * 0.3f;
+            Instantiate(lightningBoltPrefab, target, Quaternion.identity);
         }
 
         private void CastWaterWave()

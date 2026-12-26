@@ -26,6 +26,11 @@ namespace RunicArcana
         public static bool ActivateRunePressed => !GameplayBlocked && Input.GetKeyDown(ActivateRuneKey);
         public static bool SwapSpellPressed => !GameplayBlocked && Input.GetKeyDown(SwapSpellKey);
 
+        /// <summary>+1 to zoom in, -1 to zoom out. Trackpads report fractions, so only the direction counts.</summary>
+        public static int ZoomSteps => GameplayBlocked || Mathf.Abs(Input.mouseScrollDelta.y) < 0.1f
+            ? 0
+            : (int)Mathf.Sign(Input.mouseScrollDelta.y);
+
         // Menus have to respond while paused.
         public static bool CodexPressed => !SceneTransition.IsTransitioning && Input.GetKeyDown(CodexKey);
         public static bool PausePressed => !SceneTransition.IsTransitioning && Input.GetKeyDown(PauseKey);

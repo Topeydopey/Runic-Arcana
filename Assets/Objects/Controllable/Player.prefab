@@ -1781,7 +1781,7 @@ MonoBehaviour:
   maxMana: 100
   manaRegenRate: 10
   fireballManaCost: 20
-  lightningManaCost: 30
+  lightningManaCost: 45
   waterWaveManaCost: 40
   healManaCost: 60
   manaPerLoreRune: 5

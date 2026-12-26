@@ -23,6 +23,9 @@ namespace RunicArcana
             yield return new WaitForSeconds(shootCooldown);
         }
 
+        // No point spitting at a wall.
+        protected override bool CanAttack() => !Cover.TryFindBetween(transform.position, Player.position, out _);
+
         protected override void OnWander() => Animator.SetBool(IsMovingParam, true);
 
         protected override void PlayHurtSound()

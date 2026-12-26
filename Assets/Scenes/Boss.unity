@@ -694,8 +694,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   displayName: Demon Sorcerer
-  maxHealth: 10
-  introDelay: 3
+  maxHealth: 24
+  engageDistance: 12
+  introDelay: 1.5
   fireballCooldown: 1
   summonCooldown: 5
   minionsToDefeat: 5
@@ -712,6 +713,11 @@ MonoBehaviour:
   patternCooldown: 1.8
   ringBullets: 12
   spiralBullets: 28
+  beamPrefab: {fileID: 7417889375814775730, guid: 03dd0c622f357334a9fa5e822446dc78, type: 3}
+  beamOrigin: {x: 0, y: 0.4}
+  beamsPerAttack: 3
+  heartsBetweenPhases: 1
+  enrageSound: {fileID: 8300000, guid: 57e9d3678b2664d4fab72ced664336c2, type: 3}
   endCreditSceneName: Credits
   fadeDuration: 2
   backgroundMusic: {fileID: 1382901781}
@@ -7175,6 +7181,7 @@ GameObject:
   m_Component:
   - component: {fileID: 938511263}
   - component: {fileID: 938511264}
+  - component: {fileID: 938511265}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -7220,7 +7227,7 @@ MonoBehaviour:
   m_Follow: {fileID: 281928652}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 5.36
+    OrthographicSize: 8.4
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -7237,6 +7244,21 @@ MonoBehaviour:
         m_Calls: []
   m_LegacyBlendHint: 0
   m_ComponentOwner: {fileID: 396198183}
+--- !u!114 &938511265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938511262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74fc5511d99ef384ca5df1aedbd726b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunicArcana.CameraZoom
+  closest: 0.7
+  widest: 1.35
+  smoothing: 12
 --- !u!1 &1017915830
 GameObject:
   m_ObjectHideFlags: 0

@@ -25,10 +25,7 @@ namespace RunicArcana
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (hasExploded || other.CompareTag("Player") || other.CompareTag("Barrier")) return;
-
-            // Narration and doorway triggers are invisible, so only things that can be hurt or are solid stop the fireball.
-            if (SpellHit.TryDamage(other, damage) || !other.isTrigger) Explode();
+            if (!hasExploded && (SpellHit.TryDamage(other, damage) || Cover.Blocks(other))) Explode();
         }
 
         private void Explode()

@@ -56,12 +56,15 @@ namespace RunicArcana
         {
             if (isDying || isAttacking) return;
 
-            if (CanSeePlayer()) StartCoroutine(AttackRoutine());
+            if (CanSeePlayer() && CanAttack()) StartCoroutine(AttackRoutine());
             else Wander();
         }
 
         /// <summary>One full attack, including any recovery time. The enemy does nothing else until it finishes.</summary>
         protected abstract IEnumerator Attack();
+
+        /// <summary>Checked once the player is in range. While false the enemy keeps wandering.</summary>
+        protected virtual bool CanAttack() => true;
 
         protected abstract void PlayHurtSound();
 
@@ -110,6 +113,7 @@ namespace RunicArcana
         }
 
         private bool CanSeePlayer() => Player != null && Player.gameObject.activeInHierarchy && !PlayerHealth.IsPlayerDead
+            && !Checkpoint.PlayerIsResting
             && Vector2.Distance(transform.position, Player.position) < detectionRange;
 
         private IEnumerator AttackRoutine()
@@ -121,10 +125,11 @@ namespace RunicArcana
 
         private void Wander()
         {
-            if (Time.time >= nextWanderTime)
+            bool keepAway = Checkpoint.PlayerIsResting && Vector2.Distance(transform.position, Player.position) < detectionRange;
+            if (keepAway || Time.time >= nextWanderTime)
             {
                 nextWanderTime = Time.time + wanderInterval;
-                wanderDirection = Random.insideUnitCircle.normalized;
+                wanderDirection = keepAway ? -DirectionToPlayer() : Random.insideUnitCircle.normalized;
                 Face(wanderDirection.x);
             }
             Move(wanderDirection, moveSpeed);
@@ -137,7 +142,7 @@ namespace RunicArcana
         // The player's own grace period limits how often this lands.
         private void HurtPlayer(Collision2D collision)
         {
-            if (!isDying && collision.gameObject.TryGetComponent<PlayerHealth>(out var player))
+            if (!isDying && !Checkpoint.PlayerIsResting && collision.gameObject.TryGetComponent<PlayerHealth>(out var player))
                 player.TakeDamage(contactDamage);
         }
 
