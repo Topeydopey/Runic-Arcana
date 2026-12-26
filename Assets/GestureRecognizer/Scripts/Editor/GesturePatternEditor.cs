@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -154,6 +154,7 @@ namespace GestureRecognizer {
 
 			{
 				var current = target as GesturePattern;
+#pragma warning disable 0618 // reads the old field on purpose, to convert patterns saved before "gesture" existed
 				if (current != null && current.points != null && current.points.Count > 0 && current.gesture != null && current.gesture.lines.Count == 0) {
 					if (GUILayout.Button ("Convert to new GesturePattern",GUILayout.ExpandWidth(true),GUILayout.Height(100))) {
 
@@ -169,6 +170,7 @@ namespace GestureRecognizer {
 						//fill points
 						for (int i = 0; i < current.points.Count; i++) {
 							points.GetArrayElementAtIndex (i).vector2Value = current.points [i];
+#pragma warning restore 0618
 						}
 
 						serializedObject.FindProperty ("points").arraySize = 0;

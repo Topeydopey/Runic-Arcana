@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40345c039af498d46a0ed94cc7e5ab2e, type: 3}
+  m_Name: Isaz
+  m_EditorClassIdentifier: Assembly-CSharp::RunicArcana.RuneDefinition
+  id: isaz
+  displayName: Isaz
+  category: 1
+  description: Ice. Stillness before the thaw.
+  carvedSprite: {fileID: 21300000, guid: bb8d828c4f219284b8e986d15e742531, type: 3}
+  glowingSprite: {fileID: 21300000, guid: 3b5fb1ad33c40df4aa64e61b01b95835, type: 3}
+  patterns:
+  - {fileID: 11400000, guid: 16a0c91e012b7a240a3870b316d4e30d, type: 2}

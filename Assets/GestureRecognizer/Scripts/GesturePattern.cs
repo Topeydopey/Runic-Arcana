@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,6 +22,9 @@ namespace GestureRecognizer {
 
 		public bool useLinesOrder;
 		public bool useLinesDirections;
+
+		[Tooltip("For shapes so simple they are also the first stroke of other gestures.")]
+		public bool onlyWhenFinished;
 
 	}
 

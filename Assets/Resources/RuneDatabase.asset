@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e521c363cf210c94f91b59baf96d282c, type: 3}
+  m_Name: RuneDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::RunicArcana.RuneDatabase
+  runes:
+  - {fileID: 11400000, guid: 084495bd11bbc0141bac4672ddccbf46, type: 2}
+  - {fileID: 11400000, guid: 4bfb8110dfff68e41bb2b522ee1fa11e, type: 2}
+  - {fileID: 11400000, guid: a913c4cc52aef26489426f37d92a7a47, type: 2}
+  - {fileID: 11400000, guid: 634196e292c16f3498e92a43627a02dc, type: 2}
+  - {fileID: 11400000, guid: f2997745f58dc16468f94f5187d3b0ff, type: 2}
+  - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+  - {fileID: 11400000, guid: 9085d66aa355cd54ea2b9ea40e9efbd4, type: 2}
+  - {fileID: 11400000, guid: e7d7229bad0e6b645ac76b032859f4e9, type: 2}
+  - {fileID: 11400000, guid: 438b31260e82446449321e21623bb9eb, type: 2}
+  - {fileID: 11400000, guid: 53c0140531b5e034998d5c5a62b824a5, type: 2}
+  - {fileID: 11400000, guid: 99dccd1bbacd7fc42ba227633056ed4e, type: 2}
+  - {fileID: 11400000, guid: bb87e276dfa810b4ea8167561d0315a8, type: 2}
+  - {fileID: 11400000, guid: d452c581c22afd3478a7116d62ab0f94, type: 2}
+  - {fileID: 11400000, guid: 8e9690031975f4440b41ae105b3a13ba, type: 2}
+  - {fileID: 11400000, guid: fe2d24a80533fe040bcf1684bf60f00f, type: 2}
+  storyRunes:
+  - sceneName: Intro Scene
+    hasCodex: 0
+    runes:
+    - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+  - sceneName: Level 1
+    hasCodex: 1
+    runes:
+    - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+    - {fileID: 11400000, guid: 084495bd11bbc0141bac4672ddccbf46, type: 2}
+  - sceneName: House
+    hasCodex: 1
+    runes:
+    - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+    - {fileID: 11400000, guid: 084495bd11bbc0141bac4672ddccbf46, type: 2}
+    - {fileID: 11400000, guid: 4bfb8110dfff68e41bb2b522ee1fa11e, type: 2}
+  - sceneName: Level 2
+    hasCodex: 1
+    runes:
+    - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+    - {fileID: 11400000, guid: 084495bd11bbc0141bac4672ddccbf46, type: 2}
+    - {fileID: 11400000, guid: 4bfb8110dfff68e41bb2b522ee1fa11e, type: 2}
+  - sceneName: Dungeon
+    hasCodex: 1
+    runes:
+    - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+    - {fileID: 11400000, guid: 084495bd11bbc0141bac4672ddccbf46, type: 2}
+    - {fileID: 11400000, guid: 4bfb8110dfff68e41bb2b522ee1fa11e, type: 2}
+    - {fileID: 11400000, guid: a913c4cc52aef26489426f37d92a7a47, type: 2}
+  - sceneName: Level 3
+    hasCodex: 1
+    runes:
+    - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+    - {fileID: 11400000, guid: 084495bd11bbc0141bac4672ddccbf46, type: 2}
+    - {fileID: 11400000, guid: 4bfb8110dfff68e41bb2b522ee1fa11e, type: 2}
+    - {fileID: 11400000, guid: a913c4cc52aef26489426f37d92a7a47, type: 2}
+  - sceneName: Boss
+    hasCodex: 1
+    runes:
+    - {fileID: 11400000, guid: 238c12ed2752cd348877b479ee1236d8, type: 2}
+    - {fileID: 11400000, guid: 084495bd11bbc0141bac4672ddccbf46, type: 2}
+    - {fileID: 11400000, guid: 4bfb8110dfff68e41bb2b522ee1fa11e, type: 2}
+    - {fileID: 11400000, guid: a913c4cc52aef26489426f37d92a7a47, type: 2}
+    - {fileID: 11400000, guid: 634196e292c16f3498e92a43627a02dc, type: 2}

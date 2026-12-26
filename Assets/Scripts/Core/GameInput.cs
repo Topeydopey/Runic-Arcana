@@ -1,0 +1,36 @@
+using UnityEngine;
+
+namespace RunicArcana
+{
+    /// <summary>
+    /// Every key and mouse binding in one place, so rebinding (or moving to the Input System) means editing one file.
+    /// Gameplay input reads as "not pressed" while the game is paused or a scene is loading.
+    /// </summary>
+    public static class GameInput
+    {
+        public const KeyCode InteractKey = KeyCode.E;
+        public const KeyCode ActivateRuneKey = KeyCode.Space;
+        public const KeyCode CodexKey = KeyCode.Tab;
+        public const KeyCode SwapSpellKey = KeyCode.Q;
+        public const KeyCode PauseKey = KeyCode.Escape;
+
+        private static bool GameplayBlocked => TimeControl.IsPaused || SceneTransition.IsTransitioning;
+
+        public static Vector2 Move => GameplayBlocked
+            ? Vector2.zero
+            : Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
+
+        public static bool CastPressed => !GameplayBlocked && Input.GetMouseButtonDown(0);
+        public static bool DrawHeld => !GameplayBlocked && Input.GetMouseButton(1);
+        public static bool InteractPressed => !GameplayBlocked && Input.GetKeyDown(InteractKey);
+        public static bool ActivateRunePressed => !GameplayBlocked && Input.GetKeyDown(ActivateRuneKey);
+        public static bool SwapSpellPressed => !GameplayBlocked && Input.GetKeyDown(SwapSpellKey);
+
+        // Menus have to respond while paused.
+        public static bool CodexPressed => !SceneTransition.IsTransitioning && Input.GetKeyDown(CodexKey);
+        public static bool PausePressed => !SceneTransition.IsTransitioning && Input.GetKeyDown(PauseKey);
+        public static bool SkipPressed => Input.anyKeyDown;
+
+        public static Vector2 PointerWorldPosition(Camera camera) => camera.ScreenToWorldPoint(Input.mousePosition);
+    }
+}
