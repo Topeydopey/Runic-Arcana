@@ -43,7 +43,7 @@ namespace RunicArcana
 
         public void TakeDamage(int damage)
         {
-            if (IsDead || Time.time < invulnerableUntil || SceneTransition.IsTransitioning) return;
+            if (IsDead || Time.time < invulnerableUntil || SceneTransition.IsTransitioning || DebugCheats.Invincible) return;
 
             invulnerableUntil = Time.time + invulnerabilityDuration;
             Health = Mathf.Max(0, Health - damage);

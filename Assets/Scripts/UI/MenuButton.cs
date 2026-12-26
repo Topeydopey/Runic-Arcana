@@ -17,6 +17,8 @@ namespace RunicArcana
 
         private void OnMouseUpAsButton()
         {
+            if (TimeControl.IsPaused) return;
+
             switch (action)
             {
                 case MenuAction.NewGame:

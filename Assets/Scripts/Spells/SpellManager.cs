@@ -211,7 +211,7 @@ namespace RunicArcana
 
         private void ChangeMana(float amount)
         {
-            Mana = Mathf.Clamp(Mana + amount, 0f, MaxMana);
+            Mana = DebugCheats.InfiniteMana ? MaxMana : Mathf.Clamp(Mana + amount, 0f, MaxMana);
             OnManaChanged();
         }
 

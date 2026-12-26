@@ -25,6 +25,11 @@ namespace RunicArcana
         /// <summary>Raised the first time a rune is learned, whether drawn, picked up or granted.</summary>
         public static event Action<RuneDefinition> RuneLearned;
 
+        public static bool IsSavingPaused { get; private set; }
+
+        /// <summary>Keeps changes in memory only until the game restarts, for testing without touching the real save.</summary>
+        public static void PauseSaving() => IsSavingPaused = true;
+
         public static bool HasSave => !string.IsNullOrEmpty(Data.scene);
         public static string SavedScene => Data.scene;
 
@@ -104,6 +109,7 @@ namespace RunicArcana
 
         private static void Write()
         {
+            if (IsSavingPaused) return;
             PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(Data));
             PlayerPrefs.Save();
         }
@@ -114,6 +120,7 @@ namespace RunicArcana
         {
             data = null;
             RuneLearned = null;
+            IsSavingPaused = false;
         }
     }
 }

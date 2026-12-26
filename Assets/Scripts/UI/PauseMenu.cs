@@ -35,7 +35,7 @@ namespace RunicArcana
 
             if (codex.IsOpen) codex.SetOpen(false);
             else if (root.activeSelf) SetOpen(false);
-            else if (GameScenes.IsGameplay(SceneManager.GetActiveScene().name)) SetOpen(true);
+            else if (!TimeControl.IsPaused && GameScenes.IsGameplay(SceneManager.GetActiveScene().name)) SetOpen(true);
         }
 
         private void SetOpen(bool open)
