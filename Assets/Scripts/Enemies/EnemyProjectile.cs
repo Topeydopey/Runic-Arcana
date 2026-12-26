@@ -45,7 +45,8 @@ namespace RunicArcana
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.TryGetComponent<PlayerHealth>(out var player)) player.TakeDamage(damage);
-            else if (!other.CompareTag("Barrier") && !Cover.Blocks(other)) return;
+            else if (other.TryGetComponent<Barrier>(out var barrier)) barrier.Block();
+            else if (!Cover.Blocks(other)) return;
 
             Explode();
         }

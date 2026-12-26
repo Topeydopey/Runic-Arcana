@@ -22,8 +22,10 @@ namespace RunicArcana
             switch (action)
             {
                 case MenuAction.NewGame:
-                    GameProgress.StartNewGame();
-                    SceneTransition.Load(GameScenes.Intro);
+                    if (GameProgress.HasSave)
+                        ConfirmDialog.Show("Start over?", "Your saved progress and every rune you've learned will be lost.", "Start Over", StartNewGame);
+                    else
+                        StartNewGame();
                     break;
                 case MenuAction.Continue:
                     SceneTransition.Load(GameProgress.SavedScene);
@@ -32,6 +34,12 @@ namespace RunicArcana
                     Application.Quit();
                     break;
             }
+        }
+
+        private static void StartNewGame()
+        {
+            GameProgress.StartNewGame();
+            SceneTransition.Load(GameScenes.Intro);
         }
     }
 }

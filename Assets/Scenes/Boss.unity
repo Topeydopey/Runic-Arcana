@@ -722,6 +722,8 @@ MonoBehaviour:
   fadeDuration: 2
   backgroundMusic: {fileID: 1382901781}
   castingSound: {fileID: 8300000, guid: b45348c830dd21f47bbea2f886087130, type: 3}
+  summonSound: {fileID: 8300000, guid: 15d3f45ca2091f841b4037c86f8bfdfe, type: 3}
+  summonVolume: 0.6
   hitSounds:
   - {fileID: 8300000, guid: 9175d5ca4397b124281ea57353642b39, type: 3}
   - {fileID: 8300000, guid: 7739b876c908ee245811e4220b2778c3, type: 3}

@@ -13,9 +13,9 @@ namespace RunicArcana
 
         private void Awake() => source = GetComponent<AudioSource>();
 
-        public static void Play(AudioClip clip)
+        public static void Play(AudioClip clip, float volume = 1f)
         {
-            if (clip != null && source != null) source.PlayOneShot(clip);
+            if (clip != null && source != null) source.PlayOneShot(clip, volume);
         }
     }
 }

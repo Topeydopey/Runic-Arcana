@@ -47,6 +47,8 @@ namespace RunicArcana
 
         [Header("Sounds")]
         [SerializeField] private AudioClip castingSound;
+        [SerializeField] private AudioClip summonSound;
+        [SerializeField, Range(0f, 1f)] private float summonVolume = 0.6f;
         [SerializeField] private AudioClip[] hitSounds;
         [SerializeField] private AudioClip deathSound;
 
@@ -168,6 +170,7 @@ namespace RunicArcana
 
         private void SummonMinions()
         {
+            if (summonSound != null) audioSource.PlayOneShot(summonSound, summonVolume);
             for (int i = minionsAlive; i < maxMinionsAlive; i++)
             {
                 var position = (Vector2)transform.position + Random.insideUnitCircle * 3f;

@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3280a9d76f9dd32498eccea2288e6bc3, type: 3}
+  m_Name: Footstep Surfaces
+  m_EditorClassIdentifier: Assembly-CSharp::RunicArcana.FootstepSurfaces
+  surfaces:
+  - name: Grass
+    tiles:
+    - {fileID: 11400000, guid: 7638d09de2e6f6b42b1ba930edd009e4, type: 2}
+    - {fileID: 11400000, guid: a416e9e1b20ec1d4e8c5b013a855840d, type: 2}
+    - {fileID: 11400000, guid: ab4bea01191306243a4b00c1b6e9305c, type: 2}
+    - {fileID: 11400000, guid: c83a17a3ffdb1164e9e1b153df364213, type: 2}
+    - {fileID: 11400000, guid: 8bd64a77044eb1d4ba238b005b6c2e8b, type: 2}
+    - {fileID: 11400000, guid: e2f53172057b0c64ca4a77f8e1c7a511, type: 2}
+    - {fileID: 11400000, guid: ee65ded49e3200d43938a8015b9d7bc8, type: 2}
+    - {fileID: 11400000, guid: 1329fcd23e6ce9c4e8c17f0b7884ee03, type: 2}
+    - {fileID: 11400000, guid: e57fc96aa19688240b5e220257494d66, type: 2}
+    - {fileID: 11400000, guid: 1a475fe69a721ca40aaafaad8a89346a, type: 2}
+    - {fileID: 11400000, guid: 423f5a3850775864292c7b0d9d51df77, type: 2}
+    - {fileID: 11400000, guid: 0e6a52f11539d2d4c928d5a6a18bc3ea, type: 2}
+    - {fileID: 11400000, guid: 705a96ebfa008f047ae458fb6de129d8, type: 2}
+    - {fileID: 11400000, guid: c7b21661309163a4fa5225e1695ba242, type: 2}
+    - {fileID: 11400000, guid: bbf33ac7f34426549ba65776729be4b8, type: 2}
+    - {fileID: 11400000, guid: dd79e367dfe32ca4d8276af6b8c2b738, type: 2}
+    - {fileID: 11400000, guid: 2f53d81d6c7b87a44acf12053ac17ffd, type: 2}
+    - {fileID: 11400000, guid: bdefe94b4258453438232644be078975, type: 2}
+    - {fileID: 11400000, guid: 465287dc8e3fbb24ea0bb8b15daf100b, type: 2}
+    - {fileID: 11400000, guid: 2803fb6e08063b041ae2de8f232d5cc1, type: 2}
+    - {fileID: 11400000, guid: ff5b3938d7a73644089f57367d1bef05, type: 2}
+    - {fileID: 11400000, guid: 742538fcd4cc9194d984f1a3db19aaef, type: 2}
+    - {fileID: 11400000, guid: d307e89ea045bf544b9711f4208dc05e, type: 2}
+    - {fileID: 11400000, guid: 2faabe60eeb5e4a4d80362cab90636b2, type: 2}
+    - {fileID: 11400000, guid: e27edd515482501409b89f06104eaa7f, type: 2}
+    - {fileID: 11400000, guid: ebadafe7eaff4b544ac8d146baf96937, type: 2}
+    - {fileID: 11400000, guid: 5f0ed5cf8a696624ba1e3eefa9ef770b, type: 2}
+    - {fileID: 11400000, guid: 5a869b5ee1431a54b9662a8862d2ec67, type: 2}
+    - {fileID: 11400000, guid: 0ee55a2081bd1854086e7cbad501de0d, type: 2}
+    - {fileID: 11400000, guid: bbf143586465a934c9c54a8f19bebd4b, type: 2}
+    - {fileID: 11400000, guid: f488b9c123dda5441bd6963d5b04bd0d, type: 2}
+    - {fileID: 11400000, guid: c94262e9cf0337b4b92a64b616011fde, type: 2}
+    - {fileID: 11400000, guid: 6bf53fb8a477fc441b44e5df70161c54, type: 2}
+    - {fileID: 11400000, guid: 03ced654ba24b5b4fb55eec101e4dae2, type: 2}
+    sounds:
+    - {fileID: 8300000, guid: c22b72c3c371e29409eb7bbd49cc5a83, type: 3}
+    - {fileID: 8300000, guid: bac58a9d61c73e042ab34966e2d579a2, type: 3}
+    - {fileID: 8300000, guid: fc668d23191d46a48b5ac52bc70d4e7c, type: 3}
+    - {fileID: 8300000, guid: 0a5f50e2e31286a408c7cc09e776024b, type: 3}
+  - name: Stone
+    tiles:
+    - {fileID: 11400000, guid: 5eb04ae42a3fa8f46940d05d0088a5a9, type: 2}
+    - {fileID: 11400000, guid: 9cc7c29477410d24ca0a1cbbfbab1985, type: 2}
+    - {fileID: 11400000, guid: 18e1917e9d0bfc448986947ce267b32b, type: 2}
+    - {fileID: 11400000, guid: 73451ab8aa80c9b44929fc2de3538508, type: 2}
+    - {fileID: 11400000, guid: 233edcb3429e071479c646f466aeac30, type: 2}
+    - {fileID: 11400000, guid: 0e0552d09b9c54248bc07edcc7a2e950, type: 2}
+    - {fileID: 11400000, guid: a425d3def15cb00449e9e8976b66b4be, type: 2}
+    - {fileID: 11400000, guid: 747cbe6217207db41837e5695ea6c947, type: 2}
+    - {fileID: 11400000, guid: d0c1a84b853ac1740b97e135864a4f91, type: 2}
+    - {fileID: 11400000, guid: e56630dea8bf01345b8ad4a67327b3df, type: 2}
+    - {fileID: 11400000, guid: 5517a1e3a670bc341ac2d8abb7c1c08f, type: 2}
+    - {fileID: 11400000, guid: 5193654a595e68140a045defea22594d, type: 2}
+    - {fileID: 11400000, guid: 556561a8971a952459bfbceb77ee6207, type: 2}
+    - {fileID: 11400000, guid: 4d61aefa104507543b7451e9fd684c43, type: 2}
+    - {fileID: 11400000, guid: c0bca82439f205d42bca9244eefdf003, type: 2}
+    - {fileID: 11400000, guid: 078dd72afe25c4f43b963893bb49048f, type: 2}
+    - {fileID: 11400000, guid: 65b4eff5be19ad742881683134da388a, type: 2}
+    - {fileID: 11400000, guid: 4c320c37610f4434eb042457dc3d5848, type: 2}
+    - {fileID: 11400000, guid: b196d4d703ec77c4c9a2aafa82908747, type: 2}
+    - {fileID: 11400000, guid: 1b90d8859ce52584d9849df077adb518, type: 2}
+    - {fileID: 11400000, guid: 22f85288ef2e200488815126bc3d4aa1, type: 2}
+    - {fileID: 11400000, guid: 7fd9d70278fe1814e86e07bb97dd89ce, type: 2}
+    - {fileID: 11400000, guid: 910256c8d26a9bf4c87c075cb4534fa9, type: 2}
+    - {fileID: 11400000, guid: 16fc98312113db04884ed5c074db8301, type: 2}
+    - {fileID: 11400000, guid: be5156bf94bea0d45930e397f52233e6, type: 2}
+    - {fileID: 11400000, guid: 2af3a26efacb3a5438a7ce9c7d4b289b, type: 2}
+    - {fileID: 11400000, guid: 34d42a20330d8134a99ce60176dd3e75, type: 2}
+    - {fileID: 11400000, guid: 18bf780aef1c7af4aa8d1aec5937c4ba, type: 2}
+    - {fileID: 11400000, guid: af8b1282e759a324faaf4e70d6b92f8d, type: 2}
+    - {fileID: 11400000, guid: fd983bc76dae39843a25a2b3ce7bf199, type: 2}
+    - {fileID: 11400000, guid: c690a9e10649f114db5ec999f473f66d, type: 2}
+    - {fileID: 11400000, guid: a612c1c47ca14944db6197046ffcb4e9, type: 2}
+    - {fileID: 11400000, guid: 59cb01b1e9c412e46a62c0d9a29514cf, type: 2}
+    - {fileID: 11400000, guid: 4fe1336a46bc5ca4bbdfc4fedcc1d8c7, type: 2}
+    - {fileID: 11400000, guid: 30966b589f74027499ad4b8ec7fca942, type: 2}
+    - {fileID: 11400000, guid: a7110a25dec383948bf2503f37525ce0, type: 2}
+    - {fileID: 11400000, guid: 76e27ce991858b64b920c11ebe771583, type: 2}
+    - {fileID: 11400000, guid: c7fb81d06eb927344b6886c1063a67f2, type: 2}
+    - {fileID: 11400000, guid: 552c1ecc797bcaf4e88810dff518214e, type: 2}
+    - {fileID: 11400000, guid: bd3cdb75519d9ce418cc3e0856cfad99, type: 2}
+    - {fileID: 11400000, guid: c8ed435d993cefa4b9f07e8654011614, type: 2}
+    - {fileID: 11400000, guid: eb300e27e0644634186e6acd3fce8954, type: 2}
+    - {fileID: 11400000, guid: 8afd72a78528ef9439f1d244c4267448, type: 2}
+    - {fileID: 11400000, guid: f570d5377a600f249a0b6cf92f648179, type: 2}
+    - {fileID: 11400000, guid: 7d73f386e9e678842b676216d7c0def8, type: 2}
+    - {fileID: 11400000, guid: 0a66a505f4b87484ca5cac63554ce663, type: 2}
+    - {fileID: 11400000, guid: 46f0383b7995ee44a84fad5cde9397ce, type: 2}
+    - {fileID: 11400000, guid: 09308d1fd5c244e46ac598a32dbfe318, type: 2}
+    - {fileID: 11400000, guid: b0b8f28ff421b6547b9d1ba4b78ff9d1, type: 2}
+    - {fileID: 11400000, guid: b34cff8d01ba23c4284e256e825eb866, type: 2}
+    sounds:
+    - {fileID: 8300000, guid: 3b3c6b2e93df8cb43835010a15235f54, type: 3}
+    - {fileID: 8300000, guid: 6d58c14e1d6288b47982ceea3f61c53f, type: 3}
+    - {fileID: 8300000, guid: c8cbd602d6e553b48acd540b80ad08eb, type: 3}
+    - {fileID: 8300000, guid: bd73b1eaa76b8f54d822fbb2999b7bbc, type: 3}
+    - {fileID: 8300000, guid: 9c1014886cf45f34080d1075c98d1cf2, type: 3}
+  - name: Wood
+    tiles:
+    - {fileID: 11400000, guid: e05a3926863acb84793466fd69b9f3e8, type: 2}
+    - {fileID: 11400000, guid: a294d41bffa03dc4090ebdad9898d533, type: 2}
+    - {fileID: 11400000, guid: b1c4b16147c1a1441922c7e955bc94e6, type: 2}
+    - {fileID: 11400000, guid: ab667cf110ca43e41b2c9c3d4eb7ebb9, type: 2}
+    - {fileID: 11400000, guid: edf62f3f031257846ad15761faba0ae9, type: 2}
+    - {fileID: 11400000, guid: d4520c6b3a286124dbbbafbcd0ce8660, type: 2}
+    - {fileID: 11400000, guid: 3757ef2b4bd698c448924705d19abd12, type: 2}
+    sounds:
+    - {fileID: 8300000, guid: 71b91cc762a6ccc49a7035bdf8f13751, type: 3}
+    - {fileID: 8300000, guid: 9554b24600db2f34db7d244a27191a78, type: 3}
+    - {fileID: 8300000, guid: af9031bc9cc96db498f42fcf05e6070c, type: 3}
+    - {fileID: 8300000, guid: 7c231b54859367144ba021325bd94789, type: 3}
+    - {fileID: 8300000, guid: 325b77e8407e2e141ab82f8490619080, type: 3}

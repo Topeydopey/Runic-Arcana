@@ -9,6 +9,8 @@ namespace RunicArcana
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private float shootCooldown = 2f;
         [SerializeField] private AudioClip damageSound;
+        [SerializeField] private AudioClip shootSound;
+        [SerializeField, Range(0f, 1f)] private float shootVolume = 0.3f;
 
         private static readonly int IsMovingParam = Animator.StringToHash("IsMoving");
 
@@ -18,6 +20,7 @@ namespace RunicArcana
             var direction = DirectionToPlayer();
             Face(direction.x);
 
+            if (shootSound != null) Audio.PlayOneShot(shootSound, shootVolume);
             var projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
             projectile.GetComponent<EnemyProjectile>().Launch(direction);
             yield return new WaitForSeconds(shootCooldown);

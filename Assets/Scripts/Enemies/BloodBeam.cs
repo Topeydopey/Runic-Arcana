@@ -29,6 +29,7 @@ namespace RunicArcana
         [SerializeField] private AudioClip fireSound;
 
         private float length;
+        private Barrier blockedBy;
 
         private void Awake() => ShowBeam(false);
 
@@ -56,6 +57,7 @@ namespace RunicArcana
             {
                 // Rechecked every step, so raising a shield mid-beam still helps.
                 Extend();
+                if (blockedBy != null) blockedBy.Block(isHeavy: true);
                 HurtPlayer();
                 yield return step;
             }
@@ -72,9 +74,11 @@ namespace RunicArcana
         private void Extend()
         {
             length = MaxLength;
+            blockedBy = null;
             foreach (var hit in Physics2D.RaycastAll(transform.position, transform.right, MaxLength))
             {
-                if (!hit.collider.CompareTag("Barrier") && !Cover.Blocks(hit.collider)) continue;
+                hit.collider.TryGetComponent(out blockedBy);
+                if (blockedBy == null && !Cover.Blocks(hit.collider)) continue;
                 length = hit.distance;
                 break;
             }

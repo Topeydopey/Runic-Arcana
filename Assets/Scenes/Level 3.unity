@@ -25902,6 +25902,55 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &504715222
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 504715224}
+  - component: {fileID: 504715223}
+  m_Layer: 0
+  m_Name: Tree Shadows
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &504715223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504715222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1011bc1dd24da6d4090eed7d9a9c9dd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunicArcana.TreeShadows
+  treeSprite: {fileID: -1416749305, guid: 2dcd22b1522328247a11031b2e3b6e01, type: 3}
+  shadowSprite: {fileID: -962434715, guid: 4fa2b67917695934b8e2c34671a9aecb, type: 3}
+  offset: {x: 0, y: -1.2}
+  color: {r: 0, g: 0, b: 0, a: 0.35}
+  sortingOrder: 1
+--- !u!4 &504715224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504715222}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &509495305
 GameObject:
   m_ObjectHideFlags: 0
@@ -102181,7 +102230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   narrationText: {fileID: 1895717247}
-  message: These trees looks like they can be destroyed
+  message: These trees look like they can be destroyed
   fadeDuration: 1
   displayDuration: 2
 --- !u!61 &1027245344
@@ -102414,7 +102463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   narrationText: {fileID: 1895717247}
-  message: These trees on the right looks like they can be destroyed
+  message: These trees on the right look like they can be destroyed
   fadeDuration: 3
   displayDuration: 4
 --- !u!61 &1043449657
@@ -233056,3 +233105,4 @@ SceneRoots:
   - {fileID: 1027245345}
   - {fileID: 2009187229}
   - {fileID: 1622211446}
+  - {fileID: 504715224}
