@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
@@ -14,12 +14,15 @@ namespace GestureRecognizer {
 
 		public float endingSize = 0;
 
-		void OnValidate(){
+#if UNITY_EDITOR
+		protected override void OnValidate(){
+			base.OnValidate ();
 			this.relativeSize = true;
 			this.endingSize = Mathf.Max (0, this.endingSize);
 			this.LineList = true;
 			SetAllDirty ();
 		}
+#endif
 
 		protected override void OnPopulateMesh (UnityEngine.UI.VertexHelper vh) {
 			DrawPattern ();

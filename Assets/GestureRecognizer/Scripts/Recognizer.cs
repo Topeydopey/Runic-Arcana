@@ -1,10 +1,9 @@
-﻿
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using UnityEngine.UI;
-using System.Threading;
 
 namespace GestureRecognizer
 {
@@ -84,7 +83,7 @@ namespace GestureRecognizer
 
         private const int Detail = 100;
 
-        [Range(1, 4)]
+        [HideInInspector, Tooltip("No longer used: a recognition now takes a few milliseconds on the main thread.")]
         public int numberOfThreads = 1;
 
         public List<GesturePattern> patterns;
@@ -153,361 +152,163 @@ namespace GestureRecognizer
             }
         }
 
-        private static List<List<int>> GenPermutations(List<int> list, int low = 0)
+        // Stroke features and per-pair distances are worked out once. Trying every stroke order is then only additions,
+        // instead of repeating the full comparison for each of the n! orders.
+        private class Features
         {
-
-            System.Action<int, int> swap = (int a, int b) =>
-            {
-                var temp = list[a];
-                list[a] = list[b];
-                list[b] = temp;
-            };
-
-            var result = new List<List<int>>();
-
-            if (low + 1 >= list.Count)
-            {
-                result.Add(new List<int>(list));
-            }
-            else
-            {
-                foreach (var p in GenPermutations(list, low + 1))
-                {
-                    result.Add(new List<int>(p));
-                }
-                for (int i = low + 1; i < list.Count; i++)
-                {
-                    swap(low, i);
-                    foreach (var p in GenPermutations(list, low + 1))
-                    {
-                        result.Add(new List<int>(p));
-                    }
-                    swap(low, i);
-                }
-            }
-            return result;
+            public List<Vector2> points;
+            public float[] angles;
+            public float[] curvature;
         }
 
-        private GestureData makePermutation(List<int> indexes, GestureData data)
+        private class PreparedPattern
         {
-            return new GestureData()
-            {
-                lines = indexes.Select(e => data.lines[e]).ToList()
-            };
+            public GesturePattern pattern;
+            /// <summary>For each stroke, every version of it that counts as a match: reversed, or started elsewhere if closed.</summary>
+            public List<List<Features>> strokes;
         }
+
+        private readonly Dictionary<GesturePattern, PreparedPattern> prepared = new Dictionary<GesturePattern, PreparedPattern>();
+        private readonly Dictionary<GesturePattern, PreparedPattern> preparedUnscaled = new Dictionary<GesturePattern, PreparedPattern>();
 
         private RecognitionResult findPattern(GestureData queryData, bool normalizeScale)
         {
             var bestGesture = default(GesturePattern);
             var bestScore = Score.MaxDistance;
+            var query = queryData.lines.Select(line => CalcFeatures(line.points)).ToList();
 
-            var indexes = Enumerable.Range(0, queryData.lines.Count).ToList();
-            List<List<int>> permutIndexes = GenPermutations(indexes);
-
-            var permutations = permutIndexes.Select(e => makePermutation(e, queryData)).ToList();
-            var singlePermutation = permutations.GetRange(0, 1);
-
-            int n_threads = Mathf.Min(this.numberOfThreads, patterns.Count);
-
-            var threads = new List<Thread>();
-
-            for (int threadIndex = 0; threadIndex < n_threads; threadIndex++)
+            foreach (var pattern in patterns)
             {
-                int beginIndex = threadIndex * patterns.Count / n_threads;
-                int endIndex = (threadIndex + 1) * patterns.Count / n_threads - 1;
+                if (pattern.gesture.lines.Count != query.Count) continue;
 
-                threads.Add(new Thread(() =>
+                var score = CalcScore(query, Prepare(pattern, normalizeScale));
+                if (score > bestScore)
                 {
-                    var result = SearchThroughPatterns(beginIndex, endIndex, queryData, normalizeScale, permutations, singlePermutation);
-
-                    lock (this)
-                    {
-                        if (result.score > bestScore)
-                        {
-                            bestScore = result.score;
-                            bestGesture = result.gesture;
-                        }
-                    }
-                }));
-            }
-
-            for (int i = 0; i < threads.Count; i++)
-                threads[i].Start();
-
-            for (int i = 0; i < threads.Count; i++)
-                threads[i].Join();
-
-
-            // for (int i = 0; i < patterns.Count; i++)
-            // {
-
-            //     var gestureAsset = patterns[i];
-            //     var assetData = NormalizeData(gestureAsset.gesture, normalizeScale);
-
-            //     if (assetData.lines.Count != queryData.lines.Count)
-            //     {
-            //         //ignore wrong sizes
-            //         continue;
-            //     }
-
-            //     //if useLinesOrder, dont calc permutations
-            //     var permutationsToLook = gestureAsset.useLinesOrder ? singlePermutation : permutations;
-
-            //     foreach (var data in permutationsToLook)
-            //     {
-
-            //         var permutScore = CalcScore(data, assetData, gestureAsset.useLinesDirections);
-
-            //         float pd = permutScore.positionDistance;
-            //         float cd = permutScore.curvatureDistance;
-            //         float ad = permutScore.angleDistance;
-
-            //         if (permutScore > bestScore)
-            //         {
-            //             bestScore = permutScore;
-            //             bestGesture = gestureAsset;
-            //         }
-            //     }
-
-            // }
-
-            return new RecognitionResult() { gesture = bestGesture, score = bestScore };
-        }
-
-        RecognitionResult SearchThroughPatterns(int beginIndex, int endIndex, GestureData queryData, bool normalizeScale, List<GestureData> permutations, List<GestureData> singlePermutation)
-        {
-            var bestGesture = default(GesturePattern);
-            var bestScore = Score.MaxDistance;
-
-            for (int i = beginIndex; i <= endIndex; i++)
-            {
-                var gestureAsset = patterns[i];
-                var assetData = NormalizeData(gestureAsset.gesture, normalizeScale);
-
-                if (assetData.lines.Count != queryData.lines.Count)
-                {
-                    //ignore wrong sizes
-                    continue;
-                }
-
-                //if useLinesOrder, dont calc permutations
-                var permutationsToLook = gestureAsset.useLinesOrder ? singlePermutation : permutations;
-
-                foreach (var data in permutationsToLook)
-                {
-
-                    var permutScore = CalcScore(data, assetData, gestureAsset.useLinesDirections);
-
-                    float pd = permutScore.positionDistance;
-                    float cd = permutScore.curvatureDistance;
-                    float ad = permutScore.angleDistance;
-
-                    if (permutScore > bestScore)
-                    {
-                        bestScore = permutScore;
-                        bestGesture = gestureAsset;
-                    }
+                    bestScore = score;
+                    bestGesture = pattern;
                 }
             }
 
             return new RecognitionResult() { gesture = bestGesture, score = bestScore };
         }
 
-
-        private Score CalcScore(GestureData data1, GestureData data2, bool useLinesDirections)
+        private PreparedPattern Prepare(GesturePattern pattern, bool normalizeScale)
         {
+            var cache = normalizeScale ? prepared : preparedUnscaled;
+            if (cache.TryGetValue(pattern, out var result)) return result;
 
-            if (data1.lines.Count == data2.lines.Count)
+            result = new PreparedPattern { pattern = pattern, strokes = new List<List<Features>>() };
+            foreach (var line in NormalizeData(pattern.gesture, normalizeScale).lines)
             {
-
-                var lineScores = new List<Score>();
-
-                for (int i = 0; i < data1.lines.Count; i++)
-                {
-
-                    var line1 = data1.lines[i].points;
-
-                    var line2Fwd = data2.lines[i].points;//forward
-                    var scoreFwd = CalcListScore(line1, line2Fwd, data2.lines[i].closedLine);
-
-                    if (useLinesDirections)
-                    {
-
-                        lineScores.Add(scoreFwd);
-
-                    }
-                    else
-                    {
-
-                        var line2Bwd = line2Fwd.AsEnumerable().Reverse().ToList();//backwards
-                        var scoreBwd = CalcListScore(line1, line2Bwd, data2.lines[i].closedLine);
-
-                        //gets best score between forward and backwards
-                        var score = scoreFwd > scoreBwd ? scoreFwd : scoreBwd;
-                        lineScores.Add(score);
-                    }
-
-                }
-
-                //mean score from lines
-                return new Score()
-                {
-                    positionDistance = lineScores.Select(e => e.positionDistance).Sum() / lineScores.Count,
-                    angleDistance = lineScores.Select(e => e.angleDistance).Sum() / lineScores.Count,
-                    curvatureDistance = lineScores.Select(e => e.curvatureDistance).Sum() / lineScores.Count
-                };
-
+                var variants = new List<Features>();
+                AddVariants(variants, line.points, line.closedLine);
+                if (!pattern.useLinesDirections)
+                    AddVariants(variants, line.points.AsEnumerable().Reverse().ToList(), line.closedLine);
+                result.strokes.Add(variants);
             }
-            else
-            {
-                return Score.MaxDistance;
-            }
-        }
-
-
-        private List<float> CalcAngles(List<Vector2> points)
-        {
-            int step = 10;
-            List<float> result = new List<float>();
-
-            for (int i = 0; i < points.Count; i++)
-            {
-                int i1 = Mathf.Max(i - step, 0);
-                int i2 = Mathf.Min(i + step, points.Count - 1);
-                var v1 = points[i1];
-                var v2 = points[i2];
-                var dir = v2 - v1;
-                var angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-                if (angle < 0)
-                    angle += 360;
-                result.Add(angle);
-            }
+            cache[pattern] = result;
             return result;
         }
 
-        private List<float> CalcCurvature(List<Vector2> points)
+        private static void AddVariants(List<Features> variants, List<Vector2> points, bool isClosed)
         {
-            int step = 10;
-            List<float> result = new List<float>();
-            for (int i = 0; i < step; i++)
-                result.Add(0);
-            for (int i = step; i < points.Count - step; i++)
+            if (!isClosed)
             {
-                var p1 = points[i - step];
-                var p2 = points[i];
-                var p3 = points[i + step];
-                var v1 = p2 - p1;
-                var v2 = p3 - p2;
-                var angle1 = Mathf.Atan2(v1.y, v1.x) * Mathf.Rad2Deg;
-                var angle2 = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg;
-                var angle = Mathf.DeltaAngle(angle1, angle2);
-                result.Add(angle);
+                variants.Add(CalcFeatures(points));
+                return;
             }
-            for (int i = 0; i < step; i++)
-                result.Add(0);
-            return result;
-        }
-
-        private Score CalcListScore(List<Vector2> points1, List<Vector2> points2, bool points2IsClosed)
-        {
-            if (points2IsClosed)
+            for (int offset = 0; offset < points.Count; offset++)
             {
-                return CalcCircularListScore(points1, points2);
-            }
-            else
-            {
-                return CalcLinearListScore(points1, points2);
+                var shifted = new List<Vector2>(points.Count + 1);
+                for (int i = 0; i <= points.Count; i++) shifted.Add(points[(i + offset) % points.Count]);
+                variants.Add(CalcFeatures(shifted));
             }
         }
 
-        private Score CalcCircularListScore(List<Vector2> points1, List<Vector2> points2)
+        private static Score CalcScore(List<Features> query, PreparedPattern pattern)
         {
-            List<Vector2> points2Offset = new List<Vector2>();
+            int n = query.Count;
+            var pairs = new Score[n, n];
+            for (int q = 0; q < n; q++)
+                for (int p = 0; p < n; p++)
+                    pairs[q, p] = BestVariant(query[q], pattern.strokes[p]);
 
-            Score maxScore = new Score();
+            var best = Score.MaxDistance;
+            if (pattern.pattern.useLinesOrder) TryOrder(pairs, Enumerable.Range(0, n).ToArray(), ref best);
+            else TryOrders(pairs, Enumerable.Range(0, n).ToArray(), 0, ref best);
+            return best;
+        }
 
-            for (int offset = 0; offset < points2.Count; offset++)
+        private static void TryOrders(Score[,] pairs, int[] order, int fixedCount, ref Score best)
+        {
+            if (fixedCount >= order.Length - 1)
             {
-                points2Offset.Clear();
-
-                for (int i = 0; i <= points2.Count; i++)
-                {
-                    points2Offset.Add(points2[(i + offset) % points2.Count]);
-                }
-
-                Score score = CalcLinearListScore(points1, points2Offset);
-
-                if (score > maxScore || offset == 0)
-                {
-                    maxScore = score;
-                }
+                TryOrder(pairs, order, ref best);
+                return;
             }
-
-            return maxScore;
+            for (int i = fixedCount; i < order.Length; i++)
+            {
+                (order[fixedCount], order[i]) = (order[i], order[fixedCount]);
+                TryOrders(pairs, order, fixedCount + 1, ref best);
+                (order[fixedCount], order[i]) = (order[i], order[fixedCount]);
+            }
         }
 
-        private Score CalcLinearListScore(List<Vector2> points1, List<Vector2> points2)
+        private static void TryOrder(Score[,] pairs, int[] order, ref Score best)
         {
-
-            float posDist = CalcPositionDistance(points1, points2);
-            float curvDist = CalcCurvatureDistance(points1, points2);
-            float angleDist = CalcAngleDistance(points1, points2);
-
-            return new Score() { positionDistance = posDist, curvatureDistance = curvDist, angleDistance = angleDist };
+            var mean = new Score();
+            for (int p = 0; p < order.Length; p++)
+            {
+                var pair = pairs[order[p], p];
+                mean.positionDistance += pair.positionDistance / order.Length;
+                mean.curvatureDistance += pair.curvatureDistance / order.Length;
+                mean.angleDistance += pair.angleDistance / order.Length;
+            }
+            if (mean > best) best = mean;
         }
 
-        private float CalcPositionDistance(List<Vector2> points1, List<Vector2> points2)
+        private static Score BestVariant(Features query, List<Features> variants)
+        {
+            var best = CalcDistance(query, variants[0]);
+            for (int i = 1; i < variants.Count; i++)
+            {
+                var score = CalcDistance(query, variants[i]);
+                if (score > best) best = score;
+            }
+            return best;
+        }
+
+        private static Score CalcDistance(Features a, Features b)
         {
             float sqrt2 = Mathf.Sqrt(2);
-
-            float sumDistance = 0;
-
-            int n = points1.Count;
-            for (int i = 0; i < n; i++)
+            var result = new Score();
+            for (int i = 0; i < a.points.Count; i++)
             {
-                float dif = Vector2.Distance(points1[i], points2[i]) / sqrt2;
-                sumDistance += dif;
+                result.positionDistance += Vector2.Distance(a.points[i], b.points[i]) / sqrt2;
+                result.curvatureDistance += Mathf.Abs(a.curvature[i] - b.curvature[i]) / 360f;
+                result.angleDistance += Mathf.Abs(Mathf.DeltaAngle(a.angles[i], b.angles[i])) / 360f;
             }
-
-            return sumDistance;
+            return result;
         }
 
-        private float CalcCurvatureDistance(List<Vector2> points1, List<Vector2> points2)
+        private static Features CalcFeatures(List<Vector2> points)
         {
-
-            int n = points1.Count;
-
-            var curv1 = CalcCurvature(points1);
-            var curv2 = CalcCurvature(points2);
-
-            float sumCurvDistance = 0;
-
+            const int step = 10;
+            int n = points.Count;
+            var features = new Features { points = points, angles = new float[n], curvature = new float[n] };
             for (int i = 0; i < n; i++)
             {
-                float dif = Mathf.Abs(curv1[i] - curv2[i]) / 360f;
-                sumCurvDistance += dif;
+                var direction = points[Mathf.Min(i + step, n - 1)] - points[Mathf.Max(i - step, 0)];
+                features.angles[i] = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+                if (i < step || i >= n - step) continue;
+                var before = points[i] - points[i - step];
+                var after = points[i + step] - points[i];
+                features.curvature[i] = Mathf.DeltaAngle(
+                    Mathf.Atan2(before.y, before.x) * Mathf.Rad2Deg,
+                    Mathf.Atan2(after.y, after.x) * Mathf.Rad2Deg);
             }
-
-            return sumCurvDistance;
-        }
-
-        private float CalcAngleDistance(List<Vector2> points1, List<Vector2> points2)
-        {
-
-            int n = points1.Count;
-
-            var angles1 = CalcAngles(points1);
-            var angles2 = CalcAngles(points2);
-
-            float sumAngleDistance = 0;
-
-            for (int i = 0; i < n; i++)
-            {
-                float dif = Mathf.Abs(Mathf.DeltaAngle(angles1[i], angles2[i])) / 360f;
-                sumAngleDistance += dif;
-            }
-
-            return sumAngleDistance;
+            return features;
         }
 
         private Rect CalcRect(GestureData data)

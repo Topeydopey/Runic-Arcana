@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Runic Arcana</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1420; }
+      /* The game is laid out for 16:9, so fit that shape inside whatever window it gets. */
+      #game { position: fixed; inset: 0; margin: auto; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); outline: none; background: #0c1420; }
+      #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; font: 20px monospace; color: #b8c7db; text-align: center; }
+      #rune { width: 96px; height: 96px; stroke: #66d6eb; stroke-width: 9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      #bar { width: min(360px, 70vw); height: 14px; padding: 3px; border: 3px solid #66d6eb; }
+      #fill { width: 0; height: 100%; background: #5a99ff; }
+      #message { max-width: 80vw; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" tabindex="-1"></canvas>
+    <div id="loading">
+      <svg id="rune" viewBox="0 0 100 100"><path d="M20 95 L50 62 L80 33 L50 5 L20 33 L50 62 L80 95"/></svg>
+      <div id="bar"><div id="fill"></div></div>
+      <div id="message">Reading the runes...</div>
+    </div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      const canvas = document.getElementById("game");
+      const message = document.getElementById("message");
+
+      // Drawing uses the right mouse button, so the browser's own menu has to stay closed.
+      window.addEventListener("contextmenu", event => event.preventDefault());
+
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      }, progress => {
+        document.getElementById("fill").style.width = `${100 * progress}%`;
+      }).then(() => {
+        document.getElementById("loading").remove();
+        canvas.focus();
+      }).catch(error => {
+        document.getElementById("bar").remove();
+        message.textContent = `The game couldn't start in this browser. Try the download instead. (${error})`;
+      });
+    </script>
+  </body>
+</html>
