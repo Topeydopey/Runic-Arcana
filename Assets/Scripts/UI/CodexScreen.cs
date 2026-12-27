@@ -53,14 +53,11 @@ namespace RunicArcana
 
             ShowPage(page);
             var runes = RuneDatabase.Instance.Runes;
-            int known = 0;
             for (int i = 0; i < runes.Count; i++)
             {
-                bool isKnown = GameProgress.Knows(runes[i]);
-                if (isKnown) known++;
-                entries[i].Show(runes[i], isKnown);
+                entries[i].Show(runes[i], GameProgress.Knows(runes[i]));
             }
-            progressText.text = $"Runes known: {known} / {runes.Count}";
+            progressText.text = GameProgress.IsRuneMaster ? "Rune master" : $"Runes known: {GameProgress.KnownCount} / {runes.Count}";
         }
 
         private void ShowPage(int index)

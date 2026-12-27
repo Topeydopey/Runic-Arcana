@@ -13,6 +13,11 @@ namespace RunicArcana
         public const KeyCode CodexKey = KeyCode.Tab;
         public const KeyCode SwapSpellKey = KeyCode.Q;
         public const KeyCode PauseKey = KeyCode.Escape;
+        // Browsers also use Escape to leave fullscreen.
+        public const KeyCode AlternatePauseKey = KeyCode.P;
+
+        /// <summary>A web page can't close itself, so quit buttons are hidden there.</summary>
+        public static bool CanQuit => Application.platform != RuntimePlatform.WebGLPlayer;
 
         private static bool GameplayBlocked => TimeControl.IsPaused || SceneTransition.IsTransitioning;
 
@@ -33,7 +38,7 @@ namespace RunicArcana
 
         // Menus have to respond while paused.
         public static bool CodexPressed => !SceneTransition.IsTransitioning && Input.GetKeyDown(CodexKey);
-        public static bool PausePressed => !SceneTransition.IsTransitioning && Input.GetKeyDown(PauseKey);
+        public static bool PausePressed => !SceneTransition.IsTransitioning && (Input.GetKeyDown(PauseKey) || Input.GetKeyDown(AlternatePauseKey));
         public static bool SkipPressed => Input.anyKeyDown;
 
         public static Vector2 PointerWorldPosition(Camera camera) => camera.ScreenToWorldPoint(Input.mousePosition);

@@ -5650,6 +5650,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunicArcana.RuneAnnouncer
   learnedSound: {fileID: 8300000, guid: 89a75c8b714a4984195312102ed43618, type: 3}
+  masterySound: {fileID: 8300000, guid: 538847afc3387f045935d534298347e5, type: 3}
 --- !u!1 &6256510915323481483
 GameObject:
   m_ObjectHideFlags: 0
@@ -7358,10 +7359,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Hold right mouse to draw   Left mouse to cast   E use
+  m_text: 'Hold right mouse, draw with left   Left mouse to cast
 
-    Tab codex  
-    Q swap spell   Scroll zoom   Space light rune'
+    E use   Tab codex   Q swap spell   Scroll zoom   P pause'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d7987d1cd286ffd4da028cca46ec11a9, type: 2}
   m_sharedMaterial: {fileID: -3611951072825997228, guid: d7987d1cd286ffd4da028cca46ec11a9, type: 2}
@@ -7756,7 +7756,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Strange marks are carved all over this land. Try drawing them.
+  m_text: 'Strange marks are carved all over this land. Try drawing them.
+
+    Those
+    who learn every rune are changed by it.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d7987d1cd286ffd4da028cca46ec11a9, type: 2}
   m_sharedMaterial: {fileID: -3611951072825997228, guid: d7987d1cd286ffd4da028cca46ec11a9, type: 2}

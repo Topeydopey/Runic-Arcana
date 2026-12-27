@@ -22,6 +22,7 @@ namespace RunicArcana
             restartButton.onClick.AddListener(RestartLevel);
             menuButton.onClick.AddListener(() => LeaveTo(GameScenes.MainMenu));
             quitButton.onClick.AddListener(Application.Quit);
+            quitButton.gameObject.SetActive(GameInput.CanQuit);
 
             volumeSlider.SetValueWithoutNotify(GameSettings.Volume);
             volumeSlider.onValueChanged.AddListener(value => GameSettings.Volume = value);

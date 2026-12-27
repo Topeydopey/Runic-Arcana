@@ -1736,6 +1736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 3
+  runeMasterBonus: 1
   invulnerabilityDuration: 1
   respawnDelay: 1.2
   damageSounds:
@@ -2059,6 +2060,7 @@ GameObject:
   m_Component:
   - component: {fileID: 730232628068396033}
   - component: {fileID: 7077893418372482954}
+  - component: {fileID: 3149513143036605156}
   m_Layer: 6
   m_Name: Mana Light
   m_TagString: Untagged
@@ -2134,6 +2136,19 @@ MonoBehaviour:
   - {x: 0.5368064, y: -0.51853573, z: 0}
   - {x: 0.3706717, y: 0.059945103, z: 0}
   - {x: -0.2759592, y: -0.019589113, z: 0}
+--- !u!114 &3149513143036605156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140926219102005405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 560a416dd336feb418c4549b08643def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunicArcana.RuneMasterAura
+  cycleDuration: 5
 --- !u!1 &2286181891448745130
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,6 +13,7 @@ namespace RunicArcana
         private void Start()
         {
             if (action == MenuAction.Continue) gameObject.SetActive(GameProgress.HasSave);
+            if (action == MenuAction.Quit) gameObject.SetActive(GameInput.CanQuit);
         }
 
         private void OnMouseUpAsButton()

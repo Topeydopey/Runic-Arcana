@@ -11,6 +11,7 @@ namespace RunicArcana
         [SerializeField] private CanvasGroup overlay;
         [SerializeField] private Image overlayImage;
         [SerializeField] private float defaultFadeDuration = 0.8f;
+        [SerializeField] private float soundFadeDuration = 1.2f;
 
         private static SceneTransition instance;
         private Coroutine routine;
@@ -31,7 +32,7 @@ namespace RunicArcana
 
         public static void Load(string sceneName) => Load(sceneName, Color.black, 0f);
 
-        /// <param name="holdSeconds">How long to stay on the solid colour before loading, for sounds to finish.</param>
+        /// <param name="holdSeconds">How long to stay on the solid colour before loading, so sounds can be heard.</param>
         public static void Load(string sceneName, Color color, float holdSeconds)
         {
             if (IsTransitioning) return;
@@ -54,8 +55,14 @@ namespace RunicArcana
             color.a = 1f;
             overlayImage.color = color;
 
+            // Sounds go quiet at the end of the wait, however long they are.
+            float wait = defaultFadeDuration + holdSeconds;
+            float soundFade = Mathf.Min(soundFadeDuration, wait);
+            var silence = Sfx.FadeOut(wait - soundFade, soundFade);
+
             yield return Fade(1f, defaultFadeDuration);
             if (holdSeconds > 0f) yield return new WaitForSecondsRealtime(holdSeconds);
+            yield return silence;
 
             yield return SceneManager.LoadSceneAsync(sceneName);
 

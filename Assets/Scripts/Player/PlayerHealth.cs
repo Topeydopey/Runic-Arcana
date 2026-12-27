@@ -9,6 +9,7 @@ namespace RunicArcana
     {
         [FormerlySerializedAs("health")]
         [SerializeField] private int maxHealth = 3;
+        [SerializeField] private int runeMasterBonus = 1;
         [Tooltip("Grace period after a hit, so a crowd of slimes can't take every heart at once.")]
         [SerializeField] private float invulnerabilityDuration = 1f;
         [SerializeField] private float respawnDelay = 1.2f;
@@ -26,9 +27,9 @@ namespace RunicArcana
         public static bool IsPlayerDead { get; private set; }
 
         public int Health { get; private set; }
-        public int MaxHealth => maxHealth;
+        public int MaxHealth => maxHealth + (GameProgress.IsRuneMaster ? runeMasterBonus : 0);
         public bool IsDead => Health <= 0;
-        public bool IsFull => Health >= maxHealth;
+        public bool IsFull => Health >= MaxHealth;
 
         public event Action HealthChanged;
 
@@ -37,7 +38,7 @@ namespace RunicArcana
             animator = GetComponent<Animator>();
             audioSource = GetComponent<AudioSource>();
             spriteRenderer = GetComponent<SpriteRenderer>();
-            Health = maxHealth;
+            Health = MaxHealth;
             IsPlayerDead = false;
         }
 
@@ -62,7 +63,7 @@ namespace RunicArcana
         public void Heal(int amount)
         {
             if (IsDead) return;
-            Health = Mathf.Min(maxHealth, Health + amount);
+            Health = Mathf.Min(MaxHealth, Health + amount);
             HealthChanged?.Invoke();
         }
 

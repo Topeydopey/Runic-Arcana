@@ -221,7 +221,8 @@ namespace RunicArcana
             {
                 float fraction = Mana / MaxMana;
                 manaLight.intensity = Mathf.Lerp(4f, 6f, fraction);
-                manaLight.color = Color.Lerp(Color.red, Color.blue, fraction);
+                // A rune master's aura is driven by RuneMasterAura instead.
+                if (!GameProgress.IsRuneMaster) manaLight.color = Color.Lerp(Color.red, Color.blue, fraction);
             }
             ManaChanged?.Invoke();
         }

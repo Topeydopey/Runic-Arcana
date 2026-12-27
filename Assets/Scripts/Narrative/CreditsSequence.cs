@@ -16,6 +16,9 @@ namespace RunicArcana
         {
             creditsText.alpha = 0f;
             thankYouText.alpha = 0f;
+            thankYouText.text += GameProgress.IsRuneMaster
+                ? "\n\n<size=60%>Rune master: you deciphered every rune</size>"
+                : $"\n\n<size=60%>Runes deciphered: {GameProgress.KnownCount} of {RuneDatabase.Instance.Runes.Count}</size>";
             yield return Show(creditsText);
             yield return Show(thankYouText);
             SceneTransition.Load(GameScenes.MainMenu);

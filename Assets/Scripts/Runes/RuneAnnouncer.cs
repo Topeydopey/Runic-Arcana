@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace RunicArcana
 {
@@ -11,6 +12,8 @@ namespace RunicArcana
         private const float RestartConfirmWindow = 7f;
 
         [SerializeField] private AudioClip learnedSound;
+        [SerializeField] private AudioClip masterySound;
+        [SerializeField, Range(0f, 1f)] private float masteryVolume = 0.5f;
 
         private float restartConfirmUntil;
 
@@ -18,12 +21,14 @@ namespace RunicArcana
         {
             RuneDrawingController.RuneDrawn += OnRuneDrawn;
             GameProgress.RuneLearned += OnRuneLearned;
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         private void OnDisable()
         {
             RuneDrawingController.RuneDrawn -= OnRuneDrawn;
             GameProgress.RuneLearned -= OnRuneLearned;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
         private void OnRuneDrawn(RuneDefinition rune)
@@ -46,6 +51,24 @@ namespace RunicArcana
                 ? $"{rune.Description}\nMaximum mana increased."
                 : rune.Description;
             Toast.Show($"{rune.DisplayName} deciphered", body, rune.GlowingSprite);
+            CelebrateMastery();
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            // The last rune can also be one the story hands out between levels.
+            if (GameScenes.IsGameplay(scene.name)) CelebrateMastery();
+        }
+
+        private void CelebrateMastery()
+        {
+            if (!GameProgress.IsRuneMaster || GameProgress.HasSeenMastery) return;
+            GameProgress.HasSeenMastery = true;
+
+            Sfx.Play(masterySound, masteryVolume);
+            Toast.Show("Rune master", "You know every rune. You gain a heart, and your aura takes on every colour.");
+            var health = FindAnyObjectByType<PlayerHealth>();
+            if (health != null) health.Heal(health.MaxHealth);
         }
 
         private void ConfirmRestart(RuneDefinition rune)

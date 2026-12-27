@@ -75,7 +75,7 @@ namespace RunicArcana
                 Toggle("Infinite mana", DebugCheats.InfiniteMana, value => DebugCheats.InfiniteMana = value);
                 GUILayout.BeginHorizontal();
                 Button("Full health and mana", () => Refill(player));
-                Button("Learn every rune", LearnEveryRune);
+                Button("Learn every rune", () => { LearnEveryRune(); Refill(player); });
                 GUILayout.EndHorizontal();
 
                 Section("Enemies");
@@ -115,7 +115,11 @@ namespace RunicArcana
         private static void LearnEveryRune()
         {
             GameProgress.HasCodex = true;
-            GameProgress.GrantSilently(RuneDatabase.Instance.Runes);
+            var unknown = RuneDatabase.Instance.Runes.Where(rune => !GameProgress.Knows(rune)).ToList();
+            if (unknown.Count == 0) return;
+            // Learning the last one properly shows the reward now, instead of when the next level loads.
+            GameProgress.GrantSilently(unknown.Skip(1));
+            GameProgress.Learn(unknown[0]);
         }
 
         private static void DefeatEnemies()

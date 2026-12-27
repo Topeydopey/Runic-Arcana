@@ -14,6 +14,7 @@ namespace RunicArcana
         {
             public string scene = "";
             public bool hasCodex;
+            public bool hasSeenMastery;
             public List<string> runes = new();
             public string checkpointScene = "";
             public Vector2 checkpoint;
@@ -59,11 +60,25 @@ namespace RunicArcana
             Write();
         }
 
-        public static int CountKnown(RuneCategory category)
+        /// <summary>The reward for deciphering everything: an extra heart and a rainbow aura.</summary>
+        public static bool IsRuneMaster => KnownCount == RuneDatabase.Instance.Runes.Count;
+
+        public static int KnownCount => CountKnown(null);
+
+        /// <summary>Whether mastery has been announced, so it's only celebrated once per save.</summary>
+        public static bool HasSeenMastery
         {
+            get => Data.hasSeenMastery;
+            set { if (Data.hasSeenMastery != value) { Data.hasSeenMastery = value; Write(); } }
+        }
+
+        /// <summary>Known runes of one category, or of all of them for null. Read every frame, so it avoids allocating.</summary>
+        public static int CountKnown(RuneCategory? category)
+        {
+            var runes = RuneDatabase.Instance.Runes;
             int count = 0;
-            foreach (var rune in RuneDatabase.Instance.Runes)
-                if (rune.Category == category && Knows(rune)) count++;
+            for (int i = 0; i < runes.Count; i++)
+                if ((category == null || runes[i].Category == category) && Knows(runes[i])) count++;
             return count;
         }
 
